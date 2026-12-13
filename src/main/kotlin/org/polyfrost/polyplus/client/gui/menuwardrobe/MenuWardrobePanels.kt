@@ -263,7 +263,7 @@ private fun bundleOffer(items: List<CosmeticUiItem>, live: FeaturedBundle?): Bun
 }
 
 @Composable
-internal fun SeasonalBundlePanel(items: List<CosmeticUiItem>, onMarketplace: () -> Unit, modifier: Modifier) {
+internal fun SeasonalBundlePanel(items: List<CosmeticUiItem>, onMarketplace: (() -> Unit)?, modifier: Modifier) {
     val live by produceState<FeaturedBundle?>(null) { value = BundleCatalog.featured() }
     val offer = remember(items, live) { bundleOffer(items, live) }
     val secondary = PolyTheme.current.textColorSecondary
@@ -279,7 +279,9 @@ internal fun SeasonalBundlePanel(items: List<CosmeticUiItem>, onMarketplace: () 
         for (row in offer.rows) {
             BundleRow(row, Modifier.fillMaxWidth().height(BundleRowHeight))
         }
-        TextButton(text = "Open Marketplace", onClick = onMarketplace, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large)
+        onMarketplace?.let {
+            TextButton(text = "Open Marketplace", onClick = it, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large)
+        }
     }
 }
 

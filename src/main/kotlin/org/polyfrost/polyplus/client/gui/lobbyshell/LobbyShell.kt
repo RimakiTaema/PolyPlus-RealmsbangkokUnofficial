@@ -197,6 +197,7 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
     fun show(target: LobbyPage) {
         if (target == LobbyPage.Wardrobe && !RealmsBangkokIntegration.wardrobeAvailable) return
         if (target == LobbyPage.News && !RealmsBangkokIntegration.newsAvailable) return
+        if (target == LobbyPage.Marketplace) return
         val shown = if (target.hidden) LobbyPage.Home else target
         if (shown != page) {
             uiHidden = false

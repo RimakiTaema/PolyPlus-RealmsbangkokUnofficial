@@ -205,6 +205,7 @@ private val LobbyTab.enabled: Boolean
     get() = when (page) {
         LobbyPage.Wardrobe -> RealmsBangkokIntegration.wardrobeAvailable
         LobbyPage.News -> RealmsBangkokIntegration.newsAvailable
+        LobbyPage.Marketplace -> false
         else -> true
     }
 
@@ -348,7 +349,7 @@ private fun BoxScope.LobbyChrome(lobby: LobbyShell, screen: Screen, feed: LobbyF
             SceneTags(lobby, feed, root, notch)
             LobbyCornerCard(lobby, Modifier.align(Alignment.TopStart).padding(start = LobbyLayout.Margin, top = LobbyLayout.Top))
         }
-        LobbyPage.Wardrobe -> WardrobePage(onBack = { lobby.show(LobbyPage.Home) }, onMarketplace = { lobby.show(LobbyPage.Marketplace) })
+        LobbyPage.Wardrobe -> WardrobePage(onBack = { lobby.show(LobbyPage.Home) }, onMarketplace = null)
         LobbyPage.Multiplayer -> MultiplayerPage(lobby)
         LobbyPage.Singleplayer -> SingleplayerPage(
             selectedWorldId = lobby.selectedWorldId,
@@ -366,7 +367,7 @@ private fun BoxScope.LobbyChrome(lobby: LobbyShell, screen: Screen, feed: LobbyF
             EventsPage(
                 onBack = { lobby.show(LobbyPage.Home) },
                 onWardrobe = { lobby.show(LobbyPage.Wardrobe) },
-                onMarketplace = { lobby.show(LobbyPage.Marketplace) },
+                onMarketplace = null,
                 onLinkAccount = lobby::openAccounts,
             )
         }
@@ -562,6 +563,7 @@ private fun NavbarRow(lobby: LobbyShell, screen: Screen, unread: Boolean) {
                 visible.filterNot { it.enabled }.forEach { tab ->
                     val tooltip = when (tab.page) {
                         LobbyPage.Wardrobe -> RealmsBangkokIntegration.COSMETICS_UNAVAILABLE
+                        LobbyPage.Marketplace -> RealmsBangkokIntegration.MARKETPLACE_UNAVAILABLE
                         LobbyPage.News -> RealmsBangkokIntegration.NEWS_UNAVAILABLE
                         else -> return@forEach
                     }

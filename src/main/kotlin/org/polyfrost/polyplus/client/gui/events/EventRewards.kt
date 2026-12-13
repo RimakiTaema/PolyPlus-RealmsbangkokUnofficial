@@ -142,7 +142,7 @@ internal fun RewardBlurb(reward: EventReward, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun GrantDetails(grant: EventGrant, onWardrobe: () -> Unit, onMarketplace: () -> Unit, modifier: Modifier = Modifier) {
+internal fun GrantDetails(grant: EventGrant, onWardrobe: () -> Unit, onMarketplace: (() -> Unit)?, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when (grant.type) {
             RewardType.Cosmetic -> {
@@ -157,7 +157,13 @@ internal fun GrantDetails(grant: EventGrant, onWardrobe: () -> Unit, onMarketpla
                     color = PolyTheme.current.mutedText,
                     style = PolyTheme.current.typography.small,
                 )
-                TextButton("Open Marketplace", onMarketplace, Modifier.fillMaxWidth(), style = ControlStyle.Secondary, size = ControlSize.Large, fillWidth = true)
+                onMarketplace?.let {
+                    TextButton("Open Marketplace", it, Modifier.fillMaxWidth(), style = ControlStyle.Secondary, size = ControlSize.Large, fillWidth = true)
+                } ?: Text(
+                    "Marketplace is unavailable in this instance. Please refer to the original client.",
+                    color = PolyTheme.current.mutedText,
+                    style = PolyTheme.current.typography.small,
+                )
             }
             RewardType.External -> Text(grant.message ?: "We'll get this one to you outside the game.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small)
             RewardType.Unknown -> Text("Claimed. Update PolyPlus to see what you got.", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small)

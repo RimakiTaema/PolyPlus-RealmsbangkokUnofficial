@@ -87,7 +87,7 @@ private const val ARROW_ICON = "right-arrow"
 private const val MAX_PANEL_INSET = 0.45f
 
 @Composable
-internal fun BoxScope.EventsPage(onBack: () -> Unit, onWardrobe: () -> Unit, onMarketplace: () -> Unit, onLinkAccount: () -> Unit) {
+internal fun BoxScope.EventsPage(onBack: () -> Unit, onWardrobe: () -> Unit, onMarketplace: (() -> Unit)?, onLinkAccount: () -> Unit) {
     LaunchedEffect(Unit) {
         EventsRepository.refresh(force = true)
         while (true) {
@@ -201,7 +201,7 @@ private fun EventsStatus(modifier: Modifier) {
 }
 
 @Composable
-private fun SlotDetail(event: PlayerEvent, slot: EventSlot, theme: EventTheme, onWardrobe: () -> Unit, onMarketplace: () -> Unit, onLinkAccount: () -> Unit, modifier: Modifier) {
+private fun SlotDetail(event: PlayerEvent, slot: EventSlot, theme: EventTheme, onWardrobe: () -> Unit, onMarketplace: (() -> Unit)?, onLinkAccount: () -> Unit, modifier: Modifier) {
     val now = rememberNow(1_000L)
     val status = slot.statusAt(now)
     val ready = slot.readyAt(now)

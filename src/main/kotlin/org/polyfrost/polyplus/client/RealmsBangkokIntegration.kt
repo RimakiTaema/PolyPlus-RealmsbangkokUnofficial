@@ -20,4 +20,5 @@ internal object RealmsBangkokIntegration {
 
     const val COSMETICS_UNAVAILABLE = "Not available: the RealmsBangkok cosmetics API is not implemented."
     const val NEWS_UNAVAILABLE = "Not available: a compatible RealmsBangkok news source is not implemented."
+    const val MARKETPLACE_UNAVAILABLE = "Marketplace is unavailable in this instance. Please refer to the original client."
 }

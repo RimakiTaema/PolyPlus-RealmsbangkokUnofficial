@@ -137,13 +137,13 @@ private fun sideScrim() = Brush.horizontalGradient(
 )
 
 @Composable
-internal fun WardrobePage(onBack: () -> Unit, onMarketplace: () -> Unit) {
+internal fun WardrobePage(onBack: () -> Unit, onMarketplace: (() -> Unit)?) {
     var consent by rememberOnlineConsent()
     WardrobeContent(consent, onBack, onMarketplace) { consent = true }
 }
 
 @Composable
-private fun WardrobeContent(online: Boolean, onBack: () -> Unit, onMarketplace: () -> Unit, onAccepted: () -> Unit) {
+private fun WardrobeContent(online: Boolean, onBack: () -> Unit, onMarketplace: (() -> Unit)?, onAccepted: () -> Unit) {
     var refreshKey by remember { mutableIntStateOf(0) }
     var status by remember { mutableStateOf<String?>(null) }
     var loadState by remember { mutableStateOf(CosmeticLoadProgress.snapshot()) }

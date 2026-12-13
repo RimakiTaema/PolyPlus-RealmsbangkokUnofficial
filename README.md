@@ -11,6 +11,7 @@ Without OneClient, PolyPlus supplies its own title screen. The RealmsBangkok cos
 - Run as a standalone PolyPlus fork; OneClient is optional.
 - Retain PolyPlus functionality that does not depend on unavailable RealmsBangkok APIs.
 - Keep Wardrobe and News visible but disabled until compatible RealmsBangkok APIs/data sources are implemented.
+- Keep Marketplace disabled in this instance; use the original client for marketplace access.
 - Do not show Polyfrost blog posts as RealmsBangkok news or invent server announcements or cosmetics.
 
 ## Server
@@ -63,6 +64,10 @@ The required RealmsBangkok cosmetics API and RealmsBangkok news source are not c
 - The News tab remains visible but disabled with an explanatory tooltip.
 - PolyPlus does not fetch or present unrelated Polyfrost cosmetics or blog posts as RealmsBangkok content.
 - These features can only be enabled after their compatible RealmsBangkok API/data source is implemented and verified.
+
+### Marketplace
+
+Marketplace is not available in this instance. Its navigation tab is disabled with a tooltip directing users to the original client, and Marketplace links elsewhere in PolyPlus are not offered.
 
 ## Installation
 
