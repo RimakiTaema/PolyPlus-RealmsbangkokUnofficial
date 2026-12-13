@@ -73,6 +73,7 @@ import org.polyfrost.design.ui.components.contextMenu
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.polyplus.client.PolyPlusLobbyConfig
 import org.polyfrost.polyplus.client.PolyPlusMainMenuConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.SocialDangerColor
 import org.polyfrost.polyplus.client.gui.SocialDangerText
 import org.polyfrost.polyplus.client.gui.SocialSuccessColor
@@ -135,38 +136,50 @@ internal fun hostWorldAllowed(): Boolean =
 
 @Composable
 internal fun PlayUnit(lobby: LobbyShell, modifier: Modifier) {
-    val source = lobby.source.takeIf { it.shown } ?: PlaySource.Multiplayer
-    val quick = !PolyPlusMainMenuConfig.hideMainMenuQuickplay
-    val target: Any? = when (source) {
-        PlaySource.Singleplayer -> lobby.activeWorld()
-        PlaySource.Multiplayer -> lobby.activeServer()
-        PlaySource.Replays -> lobby.activeReplay()
-    }
-    if (source == PlaySource.Replays) LaunchedEffect(Unit) { ReplayLibrary.reload() }
-    LaunchedEffect(Unit) { LobbyRealms.refresh() }
-    Box((if (quick) modifier.height(LobbyLayout.UnitHeight) else modifier).panel()) {
-        HeroWash(lobby, target)
-        Column(Modifier.fillMaxWidth().then(if (quick) Modifier.fillMaxSize() else Modifier)) {
-            SourceSwitch(lobby, Modifier.padding(start = PanelGutter, end = PanelGutter, top = PanelGutter))
+    val shape = PolyTheme.shape(14.dp)
+    Box(modifier.height(LobbyLayout.UnitHeight).panel()) {
+        Column(
+            Modifier.fillMaxSize().padding(PanelGutter),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Box(
-                Modifier.fillMaxWidth().then(if (quick) Modifier.weight(1f) else Modifier.padding(vertical = 16.dp)).padding(horizontal = PanelGutter),
-                contentAlignment = Alignment.CenterStart,
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clip(shape)
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                PolyTheme.accent.copy(alpha = 0.72f),
+                                PolyTheme.accent.copy(alpha = 0.28f),
+                                SocialControlBackground,
+                            ),
+                        ),
+                    )
+                    .border(1.dp, SocialBorderColor, shape)
+                    .padding(20.dp),
+                contentAlignment = Alignment.BottomStart,
             ) {
-                Crossfade(target, animationSpec = fadeSpec(tween())) { shown ->
-                    when (shown) {
-                        is ServerData -> ServerHero(lobby, shown)
-                        is LobbyWorld -> WorldHero(shown)
-                        is ReplayEntry -> ReplayHero(shown)
-                        else -> EmptyHero(lobby, source)
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PlayIcon("globe-01", SocialTextPrimary, 30.dp)
+                    Text(
+                        RealmsBangkokIntegration.SERVER_NAME.uppercase(),
+                        style = PolyTheme.current.typography.heading.copy(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
+                    HeroDetail(RealmsBangkokIntegration.SERVER_ADDRESS)
                 }
             }
-            if (source == PlaySource.Replays) WatchRow(lobby) else PlayRow(lobby, source)
-            HostingStrip(lobby)
-            PinnedServersStrip(lobby, Modifier.padding(start = PanelGutter, end = PanelGutter, top = 8.dp))
-            Spacer(Modifier.height(PanelGutter))
-            Box(Modifier.fillMaxWidth().height(1.dp).background(SocialBorderColor))
-            Footer(lobby, source, quick)
+            TextButton(
+                text = "Join RealmsBangkok",
+                icon = SOCIAL_ASSETS + "log-in-04.svg",
+                onClick = lobby::joinRealmsBangkok,
+                modifier = Modifier.fillMaxWidth(),
+                style = ControlStyle.Primary,
+                size = ControlSize.Large,
+            )
         }
     }
 }

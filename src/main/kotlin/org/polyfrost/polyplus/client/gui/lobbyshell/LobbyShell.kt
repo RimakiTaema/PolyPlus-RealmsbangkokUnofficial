@@ -195,6 +195,10 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
     fun skipIntro(): Boolean = (!setup || LobbyScene.overlayAlpha <= 0f) && !LobbyWardrobe.open && LobbyScene.skipIntro()
 
     fun show(target: LobbyPage) {
+        if (target == LobbyPage.Singleplayer) {
+            if (page != LobbyPage.Home) show(LobbyPage.Home)
+            return
+        }
         if (target == LobbyPage.Wardrobe && !RealmsBangkokIntegration.wardrobeAvailable) return
         if (target == LobbyPage.News && !RealmsBangkokIntegration.newsAvailable) return
         if (target == LobbyPage.Marketplace) return
@@ -391,6 +395,16 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
     }
 
     fun directConnect(address: String): Boolean {
+        return directConnect(address, null)
+    }
+
+    fun joinRealmsBangkok() {
+        check(directConnect(RealmsBangkokIntegration.SERVER_ADDRESS, RealmsBangkokIntegration.SERVER_NAME)) {
+            "Invalid configured RealmsBangkok server address."
+        }
+    }
+
+    private fun directConnect(address: String, serverName: String?): Boolean {
         val trimmed = address.trim()
         if (!ServerAddress.isValidAddress(trimmed)) return false
         val list = servers.serverList
@@ -399,7 +413,7 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
             join(known)
             return true
         }
-        val draft = ServerData(I18n.get("selectServer.defaultName"), trimmed, ServerData.Type.OTHER)
+        val draft = ServerData(serverName ?: I18n.get("selectServer.defaultName"), trimmed, ServerData.Type.OTHER)
         list.add(draft, true)
         list.save()
         join(draft)

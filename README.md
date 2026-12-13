@@ -19,7 +19,7 @@ Without OneClient, PolyPlus supplies its own title screen. The RealmsBangkok cos
 - **Server:** RealmsBangkok
 - **Address:** `play.realmsbangkok.com`
 
-PolyPlus does not add a dedicated server button. Connect through Minecraft's Multiplayer screen by adding `play.realmsbangkok.com`.
+Use the RealmsBangkok banner in PolyPlus's Play panel to join `play.realmsbangkok.com` directly.
 
 ## Compatibility
 
@@ -53,7 +53,8 @@ Install one compatible copy of each required library. Do not remove required lib
 ### Menu and server
 
 - PolyPlus supplies its own title screen when installed without OneClient.
-- Connect to `play.realmsbangkok.com` manually from Minecraft's Multiplayer screen.
+- The Play panel shows a RealmsBangkok banner and a button that joins `play.realmsbangkok.com`.
+- Singleplayer world selection is not part of this dedicated launcher experience.
 - If OneClient is installed, PolyPlus yields title-screen ownership to it.
 
 ### Wardrobe, cosmetics, and news

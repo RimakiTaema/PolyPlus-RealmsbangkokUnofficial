@@ -5,6 +5,9 @@ import net.fabricmc.loader.api.FabricLoader
 internal object RealmsBangkokIntegration {
     private const val ONECLIENT_MOD_ID = "realmsbangkokclient"
 
+    const val SERVER_NAME = "RealmsBangkok"
+    const val SERVER_ADDRESS = "play.realmsbangkok.com"
+
     val dedicatedClientInstalled: Boolean by lazy {
         FabricLoader.getInstance().isModLoaded(ONECLIENT_MOD_ID)
     }
