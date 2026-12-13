@@ -557,7 +557,8 @@ private fun NavbarRow(lobby: LobbyShell, screen: Screen, unread: Boolean) {
                 NavTabRow(
                     items,
                     enabledTabs.firstOrNull { it.activeOn(lobby.page) }?.page ?: LobbyPage.Home,
-                ) { page -> lobby.show(page) }
+                    onSelect = { page -> lobby.show(page) },
+                )
                 visible.filterNot { it.enabled }.forEach { tab ->
                     val tooltip = when (tab.page) {
                         LobbyPage.Wardrobe -> RealmsBangkokIntegration.COSMETICS_UNAVAILABLE
