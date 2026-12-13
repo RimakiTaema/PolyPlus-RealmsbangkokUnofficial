@@ -311,6 +311,7 @@ private fun ExtraButton(
     val hover = rememberHoverState()
     val interaction = hover.interactionSource
     val shape = PolyTheme.shape(10.dp)
+    val disabledAlpha = PolyTheme.current.disabledAlpha
     TooltipBox(tooltip, placement = TooltipPlacement.AboveCenter, delayMillis = 0) {
         Box {
             Row(
@@ -318,7 +319,7 @@ private fun ExtraButton(
                     .height(CLASSIC_EXTRA)
                     .pauseGlass(10.dp)
                     .rowFrame(false, hover.hovered && enabled || active, shape)
-                    .graphicsLayer { alpha = if (enabled) 1f else PolyTheme.current.disabledAlpha }
+                    .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                     .hoverable(interaction)
                     .control(badge?.let { "$label, $it" } ?: label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
                     .padding(horizontal = 12.dp),
