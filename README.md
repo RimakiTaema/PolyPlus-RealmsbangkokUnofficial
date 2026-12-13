@@ -26,10 +26,10 @@ The dedicated RealmsBangkok connection option uses this server address. Server s
 
 This repository is a **PolyPlus fork**, not a fork of the OneClient launcher or client.
 
-PolyPlus is a companion mod for OneClient and adds OneClient's online features to Minecraft. This fork is intended to run in a compatible OneClient environment.
+PolyPlus is a companion mod for OneClient and adds OneClient's online features to Minecraft. This fork is designed to work best with the [RealmsBangkok custom OneClient fork](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial). The two customized forks are intended to be used together.
 
-- **Recommended environment:** OneClient with this customized PolyPlus build.
-- **Original PolyPlus:** Do not install the original PolyPlus alongside this fork; use one PolyPlus build at a time.
+- **Recommended environment:** RealmsBangkok custom OneClient fork + this RealmsBangkok PolyPlus fork.
+- **Original mods:** Replace the original OneClient main menu mod and original PolyPlus mod with their corresponding RealmsBangkok forks. Do not install duplicate original and customized copies of either mod.
 - **Standalone Minecraft:** Not guaranteed. PolyPlus depends on OneClient components and the dependencies listed below.
 
 This fork is maintained separately from the upstream project. It is not an official Polyfrost build.
@@ -120,19 +120,17 @@ For API-dependent features:
 
 ## Installation
 
-1. Install [OneClient](https://github.com/Polyfrost/OneClient) and open it.
-2. Create or select a dedicated Minecraft game instance for RealmsBangkok.
-3. Check the release notes and make sure the instance uses a Minecraft version and loader supported by that release.
-4. Close Minecraft and OneClient before changing files.
-5. Open the selected instance's `mods` folder.
-6. Back up the existing `mods` folder so you can restore the original setup.
-7. Remove the original **PolyPlus mod file** that this fork replaces. Do not delete OneClient itself or required dependencies.
-8. Install the RealmsBangkok PolyPlus fork file into the same `mods` folder.
-9. Keep or install the required dependencies listed above, using versions compatible with the selected Minecraft version and loader.
-10. Check that there is only one PolyPlus build installed. Do not keep both the original PolyPlus jar and this fork's jar in the same instance.
-11. Launch the dedicated instance through OneClient.
+1. Install the [OneClient launcher](https://github.com/Polyfrost/OneLauncher) and create a dedicated Minecraft instance for RealmsBangkok.
+2. Check the release notes for both custom forks and confirm that their Minecraft version and loader requirements match.
+3. Close Minecraft and the launcher before changing files.
+4. Open the selected instance's `mods` folder and back it up.
+5. Remove the original OneClient main menu mod and original PolyPlus mod, if present. Keep required libraries and dependencies.
+6. Add the [RealmsBangkok custom OneClient fork](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial) and this RealmsBangkok PolyPlus fork to the same `mods` folder.
+7. Keep or install the required dependencies listed above, using versions compatible with the selected Minecraft version and loader.
+8. Check that only one build of each mod is installed; do not keep the original and customized copies side by side.
+9. Launch the dedicated instance through the launcher.
 
-**Important:** This is a PolyPlus mod fork for a compatible OneClient environment. It is not a replacement OneClient launcher. Do not delete unrelated OneClient files or dependencies when replacing the original PolyPlus mod.
+**Important:** These two RealmsBangkok forks are intended to work together: the custom OneClient fork provides the customized client menu, while this PolyPlus fork provides the companion features. Do not install the original OneClient main menu mod or original PolyPlus alongside their customized replacements.
 
 ## Launching
 
@@ -165,7 +163,8 @@ The project owner defines requirements, directs development, reviews changes, an
 
 - [PolyPlus](https://github.com/Polyfrost/PolyPlus) — Upstream project and original companion-mod functionality.
 - [Polyfrost](https://polyfrost.org/) — Original project ecosystem.
-- [OneClient](https://github.com/Polyfrost/OneClient) — Client environment for which PolyPlus provides companion features.
+- [RealmsBangkok custom OneClient fork](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial) — Recommended customized client environment for this fork.
+- [OneClient](https://github.com/Polyfrost/OneClient) — Upstream project on which the custom client is based.
 - [OneConfig](https://modrinth.com/mod/oneconfig) — Configuration framework.
 - [Fabric](https://fabricmc.net/) — Mod loader.
 
@@ -198,6 +197,7 @@ For ban appeals, contact the RealmsBangkok server administration team. The clien
 
 - For issues specific to this fork, open an issue in this repository.
 - For upstream PolyPlus issues, visit [Polyfrost/PolyPlus](https://github.com/Polyfrost/PolyPlus).
-- For OneClient-related issues, visit [Polyfrost/OneClient](https://github.com/Polyfrost/OneClient).
+- For issues with the customized client, visit [OneClient-RealmsbangkokUnofficial](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial).
+- For upstream OneClient issues, visit [Polyfrost/OneClient](https://github.com/Polyfrost/OneClient).
 - For Polyfrost service availability, check [Polyfrost Status](https://status.polyfrost.org/).
 - For RealmsBangkok server issues or ban appeals, contact the RealmsBangkok server administration team.
