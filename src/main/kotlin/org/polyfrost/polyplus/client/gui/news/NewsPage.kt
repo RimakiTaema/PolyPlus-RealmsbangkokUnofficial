@@ -89,7 +89,7 @@ private fun NewsHeader(onBack: () -> Unit) {
         titleStyle = pageTitleStyle(),
         leading = { BackButton(onBack) },
         actions = {
-            if (!RealmsBangkokIntegration.dedicatedClientInstalled || RealmsBangkokIntegration.newsAvailable) {
+            if (RealmsBangkokIntegration.newsAvailable) {
                 TextButton(text = "Open blog", icon = LINK_ICON, onClick = { NewsFeed.openBlog() }, style = ControlStyle.Secondary, size = ControlSize.Large)
             }
         },
@@ -100,7 +100,7 @@ private fun NewsHeader(onBack: () -> Unit) {
 @Composable
 private fun NewsStatus(modifier: Modifier) {
     when {
-        RealmsBangkokIntegration.dedicatedClientInstalled && !RealmsBangkokIntegration.newsAvailable ->
+        !RealmsBangkokIntegration.newsAvailable ->
             EmptyState("News unavailable", modifier, RealmsBangkokIntegration.NEWS_UNAVAILABLE)
         !NewsFeed.enabled -> EmptyState("News is off", modifier, "Turn on online features to see posts from the Polyfrost blog.")
         NewsFeed.loading || !NewsFeed.loaded -> EmptyState("Loading news", modifier)

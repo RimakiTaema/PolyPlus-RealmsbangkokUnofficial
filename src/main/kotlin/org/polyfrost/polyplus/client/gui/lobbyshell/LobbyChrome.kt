@@ -104,14 +104,17 @@ import org.polyfrost.design.ui.components.MenuList
 import org.polyfrost.oneconfig.api.ui.v1.components.NotificationsCenterPanel
 import org.polyfrost.design.ui.components.Placement
 import org.polyfrost.design.ui.components.TabItem
+import org.polyfrost.design.ui.components.Text
 import org.polyfrost.design.ui.components.TextButton
 import org.polyfrost.design.ui.components.ToggleRow
+import org.polyfrost.design.ui.components.TooltipBox
 import org.polyfrost.design.ui.components.TooltipPlacement
 import org.polyfrost.design.ui.components.control
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.polyplus.PolyPlusConstants
 import org.polyfrost.polyplus.client.PolyPlusMainMenuConfig
 import org.polyfrost.polyplus.client.PolyPlusLobbyConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.SocialDangerColor
 import org.polyfrost.polyplus.client.gui.SocialSuccessColor
 import org.polyfrost.polyplus.client.gui.AccountsPage
@@ -197,6 +200,13 @@ private const val PLAY_SLIDE_MILLIS = 240
 private const val AVATAR_HOLD_MS = 250L
 
 private class LobbyTab(val label: String, val page: LobbyPage)
+
+private val LobbyTab.enabled: Boolean
+    get() = when (page) {
+        LobbyPage.Wardrobe -> RealmsBangkokIntegration.wardrobeAvailable
+        LobbyPage.News -> RealmsBangkokIntegration.newsAvailable
+        else -> true
+    }
 
 private val TABS = listOf(
     LobbyTab("Play", LobbyPage.Home),
@@ -524,7 +534,8 @@ private fun NavbarRow(lobby: LobbyShell, screen: Screen, unread: Boolean) {
         )
         val density = LocalDensity.current
         val visible = TABS.filterNot { it.page.hidden }
-        val items = visible.map { tab ->
+        val enabledTabs = visible.filter { it.enabled }
+        val items = enabledTabs.map { tab ->
             val modifier = when (tab.page) {
                 LobbyPage.Home -> Modifier.onGloballyPositioned { StartupOverlay.navLine = navUnderline(it, density) }
                 LobbyPage.Wardrobe -> Modifier.tourAnchor(lobby.anchors, TourAnchor.Wardrobe)
@@ -539,11 +550,41 @@ private fun NavbarRow(lobby: LobbyShell, screen: Screen, unread: Boolean) {
             TabItem(tab.page, tab.label, badge = navTabBadge(dot != null), modifier = modifier, badgeDescription = dot)
         }
         Box(Modifier.weight(1f).a11yRegion(A11yRegion.Nav), contentAlignment = Alignment.Center) {
-            NavTabRow(items, visible.firstOrNull { it.activeOn(lobby.page) }?.page ?: lobby.page, lobby::show)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                NavTabRow(
+                    items,
+                    enabledTabs.firstOrNull { it.activeOn(lobby.page) }?.page ?: LobbyPage.Home,
+                ) { page -> lobby.show(page) }
+                visible.filterNot { it.enabled }.forEach { tab ->
+                    val tooltip = when (tab.page) {
+                        LobbyPage.Wardrobe -> RealmsBangkokIntegration.COSMETICS_UNAVAILABLE
+                        LobbyPage.News -> RealmsBangkokIntegration.NEWS_UNAVAILABLE
+                        else -> return@forEach
+                    }
+                    UnavailableLobbyTab(tab.label, tooltip)
+                }
+            }
         }
         Box(Modifier.width(NAV_SIDE.dp), contentAlignment = Alignment.CenterEnd) {
             key(lobby.profileVersion) { ProfileCluster(lobby, screen) }
         }
+    }
+}
+
+@Composable
+private fun UnavailableLobbyTab(label: String, tooltip: String) {
+    TooltipBox(tooltip, placement = TooltipPlacement.AboveCenter, delayMillis = 0) {
+        Text(
+            label,
+            color = PolyTheme.current.mutedText,
+            style = PolyTheme.current.typography.body,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 

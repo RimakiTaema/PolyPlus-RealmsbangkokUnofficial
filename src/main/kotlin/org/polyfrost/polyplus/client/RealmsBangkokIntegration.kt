@@ -13,11 +13,11 @@ internal object RealmsBangkokIntegration {
     private val newsSourceAvailable = false
 
     val wardrobeAvailable: Boolean
-        get() = !dedicatedClientInstalled || cosmeticsApiAvailable
+        get() = cosmeticsApiAvailable
 
     val newsAvailable: Boolean
-        get() = !dedicatedClientInstalled || newsSourceAvailable
+        get() = newsSourceAvailable
 
-    const val COSMETICS_UNAVAILABLE = "Not available: API limitations prevent the client from retrieving server cosmetics."
-    const val NEWS_UNAVAILABLE = "Not available: RealmsBangkok news cannot currently be retrieved."
+    const val COSMETICS_UNAVAILABLE = "Not available: the RealmsBangkok cosmetics API is not implemented."
+    const val NEWS_UNAVAILABLE = "Not available: a compatible RealmsBangkok news source is not implemented."
 }

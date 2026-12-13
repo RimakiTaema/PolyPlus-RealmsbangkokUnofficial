@@ -30,6 +30,7 @@ import org.polyfrost.design.ui.a11y.A11y
 import org.polyfrost.compose.host.BackStack
 import org.polyfrost.oneconfig.api.ui.v1.keybind.TextInputFocus
 import org.polyfrost.polyplus.client.PolyPlusLobbyConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.PolyPlusMainMenuConfig
 import org.polyfrost.polyplus.client.PolyPlusRecentServers
 import org.polyfrost.polyplus.client.events.EventsRepository
@@ -194,6 +195,8 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
     fun skipIntro(): Boolean = (!setup || LobbyScene.overlayAlpha <= 0f) && !LobbyWardrobe.open && LobbyScene.skipIntro()
 
     fun show(target: LobbyPage) {
+        if (target == LobbyPage.Wardrobe && !RealmsBangkokIntegration.wardrobeAvailable) return
+        if (target == LobbyPage.News && !RealmsBangkokIntegration.newsAvailable) return
         val shown = if (target.hidden) LobbyPage.Home else target
         if (shown != page) {
             uiHidden = false
