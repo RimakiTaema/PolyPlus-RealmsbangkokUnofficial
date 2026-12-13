@@ -41,7 +41,7 @@ For Minecraft 26.3, install one compatible copy of each required library:
 
 - [Fabric Loader](https://fabricmc.net/) 0.19.5 or newer.
 - Java 25 or newer.
-- [OneConfig](https://modrinth.com/mod/oneconfig) 1.11.2 or newer.
+- [OneConfig (Fork)](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial) latest.
 - PolyCompose 3.1.5 or newer.
 - [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.14.4 or newer.
 - Fabric API 0.166.2+26.3, matching Minecraft 26.3.
