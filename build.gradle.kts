@@ -572,16 +572,19 @@ tasks.withType<ProcessResources>().configureEach {
     val minecraftPredicate = minecraftPredicate // required for configuration cache
     val oneconfigVersion = oneconfigVersion // required for configuration cache
     val polycomposeVersion = polycomposeVersion
+    val javaVersion = javaVersion
+    val fabricLanguageKotlinVersion = fabricLanguageKotlinVersion
     inputs.property("modId", modId)
     inputs.property("modName", modName)
     inputs.property("modVersion", modVersion)
     inputs.property("minorMcVersion", minecraftPredicate)
     inputs.property("oneconfigVersion", oneconfigVersion)
     inputs.property("polycomposeVersion", polycomposeVersion)
+    inputs.property("javaVersion", javaVersion)
+    inputs.property("fabricLanguageKotlinVersion", fabricLanguageKotlinVersion)
     filesMatching("fabric.mod.json") {
         if (isOrnithe) filter { line ->
             line.replace("\"fabric-api\": \"*\"", "\"osl-keybinds\": \"*\"")
-                .replace("\"java\": \">=21\"", "\"java\": \">=25\"")
                 .replace("\"controlify\": \"*\"", "")
         }
         expand(
@@ -593,6 +596,8 @@ tasks.withType<ProcessResources>().configureEach {
                 "minor_mc_version" to minecraftPredicate,
                 "oneconfig_version" to oneconfigVersion,
                 "polycompose_version" to polycomposeVersion,
+                "java_version" to javaVersion,
+                "fabric_language_kotlin_version" to fabricLanguageKotlinVersion,
             ),
         )
     }

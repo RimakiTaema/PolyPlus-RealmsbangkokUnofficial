@@ -22,6 +22,7 @@ import org.polyfrost.oneconfig.api.ui.v1.OneConfigUI
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen
 import org.polyfrost.polyplus.compat.replay.ReplayProviders
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.PolyPlusOneConfigIntegration
 import org.polyfrost.polyplus.client.gui.screens.worldoptions.WorldOptions
 import org.polyfrost.polyplus.client.gui.screens.worldoptions.WorldOptionsPlatform
@@ -284,6 +285,7 @@ class OneClientPauseScreen(
     internal fun openWorldOptions() = WorldOptions.open(this)
 
     internal fun openWardrobe() {
+        if (!RealmsBangkokIntegration.wardrobeAvailable) return
         PauseRouter.holdPause()
         PauseRouter.openWardrobe(vanilla)
     }
@@ -341,6 +343,7 @@ object PauseRouter {
     }
 
     fun openWardrobe(from: Screen, asShown: Boolean = false) {
+        if (!RealmsBangkokIntegration.wardrobeAvailable) return
         wardrobeReturn = from as? PauseScreen
         wardrobePlayer = PausePlatform.player()
         wardrobeAsShown = asShown

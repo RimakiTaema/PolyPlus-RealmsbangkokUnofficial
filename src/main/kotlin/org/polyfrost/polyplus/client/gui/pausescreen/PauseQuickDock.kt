@@ -49,6 +49,7 @@ import org.polyfrost.design.ui.components.KeyCap
 import org.polyfrost.design.ui.components.control
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.SocialTextPrimary
 import org.polyfrost.polyplus.client.gui.lobbyshell.InviteButton
 import org.polyfrost.polyplus.client.gui.lobbyshell.PartyInviteCards
@@ -60,6 +61,8 @@ import org.polyfrost.polyplus.client.social.GroupsRepository
 import org.polyfrost.polyplus.client.utils.ClientPlatform
 import org.polyfrost.design.ui.components.rememberHoverState
 import org.polyfrost.design.ui.components.Text
+import org.polyfrost.design.ui.components.TooltipBox
+import org.polyfrost.design.ui.components.TooltipPlacement
 import androidx.compose.ui.text.style.TextOverflow
 
 //? if = 1.8.9 {
@@ -142,7 +145,13 @@ internal fun BoxScope.QuickDockScreen(screen: OneClientPauseScreen, narrow: Bool
             DockResume(screen, place.title, narrow)
             DockRule()
             if (screen.online) DockItem(asset("message-chat-circle"), "Social", badge = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty()), onClick = screen::openSocial)
-            DockItem(asset("diamond-01"), "Wardrobe", onClick = screen::openWardrobe)
+            DockItem(
+                asset("diamond-01"),
+                "Wardrobe",
+                enabled = RealmsBangkokIntegration.wardrobeAvailable,
+                tooltip = RealmsBangkokIntegration.COSMETICS_UNAVAILABLE.takeUnless { RealmsBangkokIntegration.wardrobeAvailable },
+                onClick = screen::openWardrobe,
+            )
             DockItem("settings", "Mods", onClick = screen::openMods)
             screen.capture.entry(PauseSlot.OPTIONS)?.let { DockItem(it.glyph, "Options", enabled = it.enabled, onClick = it.press) }
             if (screen.canWorldOptions) DockItem(asset("globe-01"), "World options", width = 88.dp, onClick = screen::openWorldOptions)
@@ -251,12 +260,15 @@ private fun DockItem(
     danger: Boolean = false,
     badge: String? = null,
     enabled: Boolean = true,
+    tooltip: String? = null,
     onClick: () -> Unit,
 ) {
-    DockTile(badge?.let { "$label, $it" } ?: label, width, active, enabled, onClick = onClick) { hovered ->
-        DockGlyphLabel(label, hovered || active) { PauseGlyph(icon, if (danger && hovered) SocialDangerText else SocialTextPrimary, 20.dp) }
-        if (badge != null) {
-            StatusDot(BadgeTone.Accent, Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 8.dp), size = 8.dp)
+    TooltipBox(tooltip, placement = TooltipPlacement.AboveCenter, maxWidth = 320.dp) {
+        DockTile(badge?.let { "$label, $it" } ?: label, width, active, enabled, onClick = onClick) { hovered ->
+            DockGlyphLabel(label, hovered || active) { PauseGlyph(icon, if (danger && hovered) SocialDangerText else SocialTextPrimary, 20.dp) }
+            if (badge != null) {
+                StatusDot(BadgeTone.Accent, Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 8.dp), size = 8.dp)
+            }
         }
     }
 }

@@ -36,8 +36,8 @@
         "minecraft": "${minor_mc_version}",
         "fabric-api": "*",
         "fabricloader": ">=0.16.0",
-        "java": ">=21",
-        "fabric-language-kotlin": ">=1.14.1",
+        "java": ">=${java_version}",
+        "fabric-language-kotlin": ">=${fabric_language_kotlin_version}",
         "oneconfigv1": ">=${oneconfig_version}",
         "polycompose": ">=${polycompose_version}"
     },

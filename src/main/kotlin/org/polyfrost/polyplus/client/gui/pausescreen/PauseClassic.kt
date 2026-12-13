@@ -42,6 +42,7 @@ import org.polyfrost.design.ui.components.control
 import org.polyfrost.design.ui.components.rememberHoverState
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.SocialDangerText
 import org.polyfrost.polyplus.client.gui.SocialTextPrimary
 import org.polyfrost.polyplus.client.gui.lobbyshell.rowFrame
@@ -219,7 +220,13 @@ private fun ClassicExtras(screen: OneClientPauseScreen, layout: ClassicLayout) {
         if (screen.online) {
             ExtraButton(asset("message-chat-circle"), "Social", badge = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty()), onClick = screen::openSocial)
         }
-        ExtraButton(asset("diamond-01"), "Wardrobe", onClick = screen::openWardrobe)
+        ExtraButton(
+            asset("diamond-01"),
+            "Wardrobe",
+            enabled = RealmsBangkokIntegration.wardrobeAvailable,
+            tooltip = RealmsBangkokIntegration.COSMETICS_UNAVAILABLE.takeUnless { RealmsBangkokIntegration.wardrobeAvailable },
+            onClick = screen::openWardrobe,
+        )
         if (screen.canWorldOptions && worldInGrid) ExtraButton(asset("globe-01"), "World options", onClick = screen::openWorldOptions)
         if (screen.canHost && !hostInGrid) ExtraButton(asset("log-in-04"), "Host", onClick = screen::openHost)
         if (layout.help.isNotEmpty()) {
@@ -297,26 +304,31 @@ private fun ExtraButton(
     label: String,
     active: Boolean = false,
     badge: String? = null,
+    enabled: Boolean = true,
+    tooltip: String? = null,
     onClick: () -> Unit,
 ) {
     val hover = rememberHoverState()
     val interaction = hover.interactionSource
     val shape = PolyTheme.shape(10.dp)
-    Box {
-        Row(
-            Modifier
-                .height(CLASSIC_EXTRA)
-                .pauseGlass(10.dp)
-                .rowFrame(false, hover.hovered || active, shape)
-                .hoverable(interaction)
-                .control(badge?.let { "$label, $it" } ?: label, onClick, indication = false, interactionSource = interaction)
-                .padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            PauseGlyph(icon, SocialTextPrimary, 16.dp)
-            Text(label, color = SocialTextPrimary, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+    TooltipBox(tooltip, placement = TooltipPlacement.AboveCenter, delayMillis = 0) {
+        Box {
+            Row(
+                Modifier
+                    .height(CLASSIC_EXTRA)
+                    .pauseGlass(10.dp)
+                    .rowFrame(false, hover.hovered && enabled || active, shape)
+                    .graphicsLayer { alpha = if (enabled) 1f else PolyTheme.current.disabledAlpha }
+                    .hoverable(interaction)
+                    .control(badge?.let { "$label, $it" } ?: label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PauseGlyph(icon, SocialTextPrimary, 16.dp)
+                Text(label, color = SocialTextPrimary, style = PolyTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+            }
+            if (badge != null) StatusDot(BadgeTone.Accent, Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp), size = 8.dp)
         }
-        if (badge != null) StatusDot(BadgeTone.Accent, Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp), size = 8.dp)
     }
 }

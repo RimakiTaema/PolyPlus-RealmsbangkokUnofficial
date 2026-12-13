@@ -18,6 +18,7 @@ import org.polyfrost.compose.backend.PolyCanvas
 import org.polyfrost.compose.backend.asComposeImageBitmap
 import org.polyfrost.compose.render.PolyBitmap
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.gui.pausescreen.PauseRouter
 import org.polyfrost.polyplus.client.gui.pausescreen.PauseScreenStyle
 import org.polyfrost.polyplus.client.gui.preview.PlayerPreviewOffscreen
@@ -38,6 +39,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.screens.PauseScreen
 import net.minecraft.network.chat.Component
 //?} else {
@@ -331,15 +333,33 @@ object PauseMenuPanel {
             if (layout.onLeft) hideEssentialLeftSideBar(essentialProxies)
             val access = screen as ScreenAccessor
             val buttonIcons = mutableListOf<ButtonIcon>()
-            fun addIconButton(text: String, icon: String, x: Int, y: Int, onPress: () -> Unit) {
+            fun addIconButton(
+                text: String,
+                icon: String,
+                x: Int,
+                y: Int,
+                enabled: Boolean = true,
+                tooltip: String? = null,
+                onPress: () -> Unit,
+            ) {
                 val label = iconLabel(text)
-                access.polyplusAddRenderableWidget(
-                    Button.builder(Component.literal(label)) { onPress() }.bounds(x, y, layout.width, BUTTON_HEIGHT).build(),
-                )
-                buttonIcons += buttonIcon(icon, x, y, layout.width, label, text)
+                val button = Button.builder(Component.literal(label)) { if (enabled) onPress() }
+                    .bounds(x, y, layout.width, BUTTON_HEIGHT)
+                    .build()
+                button.active = enabled
+                if (tooltip != null) button.setTooltip(Tooltip.create(Component.literal(tooltip)))
+                access.polyplusAddRenderableWidget(button)
+                buttonIcons += buttonIcon(icon, x, y, layout.width, label, text, enabled)
             }
             layout.socialY?.let { y -> addIconButton("Social", "social", layout.x, y) { openSocial(screen) } }
-            addIconButton("Wardrobe", "wardrobe", layout.x, layout.wardrobeY) { openWardrobe(screen) }
+            addIconButton(
+                "Wardrobe",
+                "wardrobe",
+                layout.x,
+                layout.wardrobeY,
+                RealmsBangkokIntegration.wardrobeAvailable,
+                RealmsBangkokIntegration.COSMETICS_UNAVAILABLE.takeUnless { RealmsBangkokIntegration.wardrobeAvailable },
+            ) { openWardrobe(screen) }
             layout.hostWorldY?.let { y ->
                 addIconButton(Component.translatable("polyplus.hostWorld").string, "host-world", layout.x, y) { openHostWorld(screen) }
             }
@@ -523,7 +543,7 @@ object PauseMenuPanel {
     }
 
     /** A pixel icon drawn left of a vanilla button's label, the pair centered like the title screen's pills. */
-    private class ButtonIcon(val x: Int, val y: Int, val icon: String)
+    private class ButtonIcon(val x: Int, val y: Int, val icon: String, val enabled: Boolean)
 
     // leading spaces leave room for the icon in the text vanilla centers, as many as the font's space width needs
     private fun iconLabel(text: String): String {
@@ -532,9 +552,9 @@ object PauseMenuPanel {
     }
 
     // the icon ends ICON_GAP before the text, at the end of the padding, centered the way vanilla centers labels
-    private fun buttonIcon(icon: String, x: Int, y: Int, width: Int, label: String, text: String): ButtonIcon {
+    private fun buttonIcon(icon: String, x: Int, y: Int, width: Int, label: String, text: String, enabled: Boolean = true): ButtonIcon {
         val textStart = x + width / 2 - textWidth(label) / 2 + textWidth(label) - textWidth(text)
-        return ButtonIcon(textStart - ICON_GAP - ICON_SIZE, y + (BUTTON_HEIGHT - ICON_SIZE) / 2, icon)
+        return ButtonIcon(textStart - ICON_GAP - ICON_SIZE, y + (BUTTON_HEIGHT - ICON_SIZE) / 2, icon, enabled)
     }
 
     // 24px art drawn 12 GUI pixels tall, so its 2px pixels match the font's
@@ -568,9 +588,14 @@ object PauseMenuPanel {
         val scale = Minecraft.getInstance().window.width / screen.width.toFloat()
         for (icon in buttonIcons) {
             val image = iconImage(icon.icon) ?: continue
-            drawIcon(canvas, image, icon.x + 1, icon.y + 1, scale, iconShadowFilter)
-            drawIcon(canvas, image, icon.x, icon.y, scale, null)
+            val colorFilter = if (icon.enabled) null else disabledIconFilter
+            drawIcon(canvas, image, icon.x + 1, icon.y + 1, scale, if (icon.enabled) iconShadowFilter else colorFilter)
+            drawIcon(canvas, image, icon.x, icon.y, scale, colorFilter)
         }
+    }
+
+    private val disabledIconFilter by lazy {
+        ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(0.55f, 0.55f, 0.55f, 1f) })
     }
 
     private fun drawIcon(canvas: PolyCanvas, image: ImageBitmap, x: Int, y: Int, scale: Float, filter: ColorFilter?) {

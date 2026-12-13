@@ -1,26 +1,24 @@
-# PolyPlus — RealmsBangkok Unofficial
+# RealmsBangkok PolyPlus Companion (Unofficial)
 
-An unofficial fork of [PolyPlus](https://github.com/Polyfrost/PolyPlus), customized with a RealmsBangkok-themed menu and a dedicated experience for the RealmsBangkok Minecraft server.
+An unofficial [PolyPlus](https://github.com/Polyfrost/PolyPlus) fork intended to run alongside the [RealmsBangkok custom OneClient fork](https://github.com/RimakiTaema/OneClient-RealmsbangkokUnofficial).
 
-This fork modifies the PolyPlus menu experience, disables selected features that are not part of the dedicated RealmsBangkok experience, and adds server-specific menu integration where supported.
+In the paired setup, the custom OneClient fork owns the title screen and the fixed RealmsBangkok server connection. This PolyPlus fork supplies companion features and deliberately leaves title-screen replacement to OneClient. It does not currently implement a RealmsBangkok cosmetics API or news source.
 
 **UNOFFICIAL — PLEASE USE WITH CAUTION.**
 
 ## Project goals
 
-- Apply RealmsBangkok branding and visual styling to the PolyPlus menu.
-- Provide a direct connection option for the RealmsBangkok server.
-- Show RealmsBangkok announcements when a compatible news source is available.
-- Support server cosmetics through Wardrobe when a compatible RealmsBangkok cosmetics API is available.
-- Disable selected original PolyPlus features that are not intended for this dedicated experience.
-- Retain compatible PolyPlus and OneClient functionality.
+- Coexist with the RealmsBangkok OneClient menu without replacing or duplicating it.
+- Retain PolyPlus companion functionality that does not conflict with the dedicated menu.
+- Keep Wardrobe conditional and disabled until a compatible, working RealmsBangkok cosmetics API is integrated.
+- Do not show Polyfrost blog posts as RealmsBangkok news or invent server announcements or cosmetics.
 
 ## Server
 
 - **Server:** RealmsBangkok
 - **Address:** `play.realmsbangkok.com`
 
-The dedicated RealmsBangkok connection option uses this server address. Server switching is not provided through the customized menu. Use the regular PolyPlus/OneClient setup if you want the unmodified general-purpose experience or need to access other servers.
+The dedicated connection button is provided by the RealmsBangkok OneClient fork and is fixed to this address. PolyPlus does not add another server button or server selector.
 
 ## Compatibility
 
@@ -31,92 +29,41 @@ PolyPlus is a companion mod for OneClient and adds OneClient's online features t
 - **Recommended environment:** RealmsBangkok custom OneClient fork + this RealmsBangkok PolyPlus fork.
 - **Original mods:** Replace the original OneClient main menu mod and original PolyPlus mod with their corresponding RealmsBangkok forks. Do not install duplicate original and customized copies of either mod.
 - **Standalone Minecraft:** Not guaranteed. PolyPlus depends on OneClient components and the dependencies listed below.
+- When `realmsbangkokclient` is present, PolyPlus disables its own title-screen replacement and uses the RealmsBangkok Client's menu.
 
 This fork is maintained separately from the upstream project. It is not an official Polyfrost build.
 
 ## Supported versions and dependencies
 
-The upstream PolyPlus README lists support for:
+The recommended combined installation currently targets Minecraft 26.3 on Fabric, Java 25. Check both forks' release artifacts before using another game version.
 
-- Minecraft 1.8.9 on Ornithe.
-- Minecraft 1.21.1, 1.21.11, 26.1–26.3, and 26.4 on Fabric.
+For Minecraft 26.3, install one compatible copy of each required library:
 
-The actual versions supported by this fork depend on the branch and release you install. Check the release notes before choosing a game instance.
+- [Fabric Loader](https://fabricmc.net/) 0.19.5 or newer.
+- Java 25 or newer.
+- [OneConfig](https://modrinth.com/mod/oneconfig) 1.11.2 or newer.
+- PolyCompose 3.1.5 or newer.
+- [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.14.4 or newer.
+- Fabric API 0.166.2+26.3, matching Minecraft 26.3.
 
-PolyPlus requires:
+These dependencies are shared with OneClient; do not install duplicate jars or remove required libraries.
 
-- [OneConfig](https://modrinth.com/mod/oneconfig).
-- Compose Multiplatform mod.
-- Fabric Language Kotlin.
-- Fabric API for Fabric builds.
+## Paired behavior
 
-Use dependency versions compatible with your Minecraft version and loader.
+### Menu and server connection
 
-## RealmsBangkok menu and features
+- The RealmsBangkok OneClient fork supplies branding and the single connection option for `play.realmsbangkok.com`.
+- PolyPlus does not replace that title screen or add a competing menu.
 
-### Menu branding and connection
+### Wardrobe, cosmetics, and news
 
-- RealmsBangkok-themed menu branding and visual styling.
-- A dedicated connection option for `play.realmsbangkok.com`.
-- A focused menu experience for RealmsBangkok players.
+The required RealmsBangkok cosmetics API and RealmsBangkok news source are not currently implemented.
 
-### Selected features disabled
-
-Some original PolyPlus/OneClient menu features are intentionally disabled or omitted in this customized experience. This includes the cosmetics marketplace and other selected features that are not part of the RealmsBangkok menu.
-
-A disabled feature should not appear to be usable. Where a disabled control remains visible, it should use a gray disabled appearance and must not open or trigger an unavailable feature.
-
-### Wardrobe and server cosmetics
-
-Wardrobe is **conditionally available**, not permanently removed.
-
-**When a compatible RealmsBangkok cosmetics API is available:**
-
-- Wardrobe can be opened.
-- The client can retrieve and display the server cosmetic information supported by that API.
-- Cosmetics functionality can be enabled according to the API's capabilities.
-
-**When the required cosmetics API is unavailable:**
-
-- Wardrobe remains visible in a disabled gray state.
-- It cannot be opened or interacted with.
-- Hovering over it displays:
-
-> Not available: API limitations prevent the client from retrieving server cosmetics.
-
-The availability of Wardrobe depends on the existence and compatibility of the RealmsBangkok cosmetics API. The client must not pretend that server cosmetics are available when they cannot be retrieved.
-
-### RealmsBangkok news
-
-The news section is intended to show RealmsBangkok announcements and updates.
-
-**When a compatible news API or data source is available:**
-
-- The section can display RealmsBangkok news.
-
-**When the news source is unavailable:**
-
-- The section remains visible in a disabled gray state.
-- It cannot be opened or interacted with.
-- Hovering over it displays:
-
-> Not available: RealmsBangkok news cannot currently be retrieved.
-
-### General unavailable-feature behavior
-
-For API-dependent features:
-
-- Keep the feature visible in a disabled gray appearance when unavailable.
-- Prevent opening, selection, and interaction while disabled.
-- Show a tooltip that explains the reason for unavailability.
-- Do not display fabricated, stale, or placeholder information as current server data.
-- Restore normal interaction only when the required API or data source is available and functioning.
-
-### Removed or omitted features
-
-- The cosmetics marketplace is disabled in this customized experience.
-- Other selected original PolyPlus features may also be disabled or omitted.
-- Wardrobe is not permanently removed; it is conditional on the RealmsBangkok cosmetics API.
+- Wardrobe remains in the companion mod and is shown disabled in PolyPlus pause controls. It cannot be opened, and its unavailable tooltip explains the API limitation.
+- The PolyPlus cosmetics page shows an unavailable state in the paired setup rather than fetching or presenting unrelated Polyfrost cosmetics.
+- The OneClient Cosmetics and News controls remain gray and disabled with explanatory tooltips.
+- PolyPlus does not show Polyfrost blog posts as RealmsBangkok announcements.
+- These features can only be enabled after their compatible RealmsBangkok API/data source is implemented and verified.
 
 ## Installation
 
@@ -130,7 +77,7 @@ For API-dependent features:
 8. Check that only one build of each mod is installed; do not keep the original and customized copies side by side.
 9. Launch the dedicated instance through the launcher.
 
-**Important:** These two RealmsBangkok forks are intended to work together: the custom OneClient fork provides the customized client menu, while this PolyPlus fork provides the companion features. Do not install the original OneClient main menu mod or original PolyPlus alongside their customized replacements.
+**Important:** These two RealmsBangkok forks are intended to work together: the custom OneClient fork provides the customized client menu and fixed server button, while this PolyPlus fork provides companion features. Do not install the original OneClient main menu mod or original PolyPlus alongside their customized replacements.
 
 ## Launching
 
@@ -141,11 +88,11 @@ For API-dependent features:
 5. Wait for the customized RealmsBangkok menu to load.
 6. Select the RealmsBangkok connection option to connect to `play.realmsbangkok.com`.
 
-If you want the original, unmodified PolyPlus menu experience, use the upstream PolyPlus build instead of this customized fork.
+If you want the general-purpose PolyPlus menu experience, use the upstream PolyPlus build with the upstream OneClient mod in a separate instance.
 
 ## Development
 
-This repository is an independent fork of PolyPlus. Its changes focus on the RealmsBangkok menu, server connection, feature availability, and optional server API integration.
+This repository is an independent fork of PolyPlus. Its paired integration defers the title screen to the RealmsBangkok OneClient fork and disables unsupported RealmsBangkok cosmetics/news functionality while preserving Wardrobe for a future compatible API.
 
 **Upstream repository:** [Polyfrost/PolyPlus](https://github.com/Polyfrost/PolyPlus)
 
@@ -174,7 +121,7 @@ This is an independent fork and is not an official Polyfrost or OneClient releas
 
 This project is an unofficial, independently maintained fork of PolyPlus. It is not an official Polyfrost release and is not affiliated with, sponsored by, endorsed by, or supported by Polyfrost.
 
-The RealmsBangkok server is independently operated. This client modification is independently developed to provide a customized experience for connecting to that server. Its existence does not imply that the server officially develops, maintains, endorses, or supports this repository.
+The RealmsBangkok server is independently operated. This companion modification is independently developed for use with the custom client when connecting to that server. Its existence does not imply that the server officially develops, maintains, endorses, or supports this repository.
 
 PolyPlus, OneClient, and their original components remain the property of their respective owners.
 

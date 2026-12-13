@@ -4,6 +4,13 @@ package org.polyfrost.polyplus.client.gui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import net.minecraft.client.gui.screens.TitleScreen
 import org.polyfrost.oneconfig.api.ui.v1.ChangelogSources
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
@@ -17,9 +24,11 @@ import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPages
 import org.polyfrost.oneconfig.api.ui.v1.page.PageGroup
 import org.polyfrost.oneconfig.api.ui.v1.page.PageText
 import org.polyfrost.design.ui.theme.PolyTheme
+import org.polyfrost.design.ui.components.Text
 import org.polyfrost.oneconfig.internal.ui.screens.ModConfig
 import org.polyfrost.polyplus.PolyPlusConstants
 import org.polyfrost.polyplus.client.PolyPlusConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.features.DefaultModOrder
 import org.polyfrost.polyplus.client.gui.lobbyshell.LobbyPage
 import org.polyfrost.polyplus.client.gui.screens.settings.SettingsMemory
@@ -49,7 +58,18 @@ object PolyPlusOneConfigIntegration {
         override val order: Int get() = 150
 
         @Composable
-        override fun Content() = ProvidePopupSounds(false) { PolyPlusCosmeticsScreen() }
+        override fun Content() = ProvidePopupSounds(false) {
+            if (RealmsBangkokIntegration.wardrobeAvailable) {
+                PolyPlusCosmeticsScreen()
+            } else {
+                Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Wardrobe unavailable", color = PolyTheme.current.mutedText)
+                        Text(RealmsBangkokIntegration.COSMETICS_UNAVAILABLE, color = PolyTheme.current.mutedText)
+                    }
+                }
+            }
+        }
     }
 
     private val oneClientGroup = PageGroup.create(
@@ -107,9 +127,12 @@ object PolyPlusOneConfigIntegration {
     }
 
     @JvmStatic
-    fun openCosmetics() = OneConfigUI.open(wardrobePage)
+    fun openCosmetics() {
+        if (RealmsBangkokIntegration.wardrobeAvailable) OneConfigUI.open(wardrobePage)
+    }
 
     fun openCosmeticsFromKeybind() {
+        if (!RealmsBangkokIntegration.wardrobeAvailable) return
         val screen = ClientPlatform.currentScreen()
         if (screen is PolyPlusLobbyScreen) {
             screen.showPage(LobbyPage.Wardrobe)

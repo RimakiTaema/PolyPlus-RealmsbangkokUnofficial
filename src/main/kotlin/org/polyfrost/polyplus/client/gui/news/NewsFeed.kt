@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.polyplus.client.PolyPlusClient
 import org.polyfrost.polyplus.client.PolyPlusMainMenuConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.utils.ClientPlatform
 import org.polyfrost.polyplus.libs.ktor.client.request.get
 import org.polyfrost.polyplus.libs.ktor.client.statement.bodyAsText
@@ -53,7 +54,7 @@ internal object NewsFeed {
     private var job: Job? = null
 
     val enabled: Boolean
-        get() = PrivacyConsent.allowsOnlineServices()
+        get() = RealmsBangkokIntegration.newsAvailable && PrivacyConsent.allowsOnlineServices()
 
     val unread: Boolean
         get() = enabled && (posts.firstOrNull()?.published ?: 0L) > seen

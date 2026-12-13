@@ -190,6 +190,10 @@ object PolyPlusMainMenuConfig : Config(
             if (mainMenuFpsLimitMode == MainMenuFpsLimitMode.CUSTOM) Display.SHOWN else Display.DISABLED
         }
 
+        addDependency("mainMenu", "The RealmsBangkok Client owns the main menu") {
+            if (RealmsBangkokIntegration.dedicatedClientInstalled) Display.DISABLED else Display.SHOWN
+        }
+
         addDependency("mainMenuBackground", "Main Menu") {
             if (mainMenu == MainMenuChoice.POLYPLUS) Display.SHOWN else Display.DISABLED
         }

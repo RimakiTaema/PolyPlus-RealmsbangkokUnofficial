@@ -46,6 +46,8 @@ import org.polyfrost.design.ui.components.Divider
 import org.polyfrost.design.ui.components.IconButton
 import org.polyfrost.design.ui.components.SectionHeader
 import org.polyfrost.design.ui.components.TabItem
+import org.polyfrost.design.ui.components.TooltipBox
+import org.polyfrost.design.ui.components.TooltipPlacement
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.design.ui.a11y.Motion
 import org.polyfrost.polyplus.client.gui.MENU_PREVIEW_YAW
@@ -67,6 +69,7 @@ import org.polyfrost.polyplus.client.gui.lobbyshell.PartyRoster
 import org.polyfrost.polyplus.client.gui.lobbyshell.PlayButton
 import org.polyfrost.polyplus.client.gui.lobbyshell.Wordmark
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import org.polyfrost.polyplus.client.party.PartyRepository
 import org.polyfrost.polyplus.client.social.GroupsRepository
 import org.polyfrost.polyplus.client.social.SocialOverlay
@@ -201,19 +204,37 @@ private fun StepBackNav(screen: OneClientPauseScreen) {
         Box(Modifier.weight(1f)) { Wordmark() }
         val tabs = buildList {
             add(TabItem(PauseNavTab.Game, "Game"))
-            add(TabItem(PauseNavTab.Wardrobe, "Wardrobe"))
+            if (RealmsBangkokIntegration.wardrobeAvailable) add(TabItem(PauseNavTab.Wardrobe, "Wardrobe"))
             if (screen.online) {
                 val dot = socialDotLabel(groups.any { it.unread }, invites.isNotEmpty())
                 add(TabItem(PauseNavTab.Social, "Social", badge = navTabBadge(dot != null), badgeDescription = dot))
             }
         }
-        NavTabRow(tabs, PauseNavTab.Game, { tab ->
-            when (tab) {
-                PauseNavTab.Game -> Unit
-                PauseNavTab.Wardrobe -> screen.openWardrobe()
-                PauseNavTab.Social -> screen.openSocial()
+        if (RealmsBangkokIntegration.wardrobeAvailable) {
+            NavTabRow(tabs, PauseNavTab.Game, { tab ->
+                when (tab) {
+                    PauseNavTab.Game -> Unit
+                    PauseNavTab.Wardrobe -> screen.openWardrobe()
+                    PauseNavTab.Social -> screen.openSocial()
+                }
+            })
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                NavTabRow(tabs, PauseNavTab.Game, { tab ->
+                    if (tab == PauseNavTab.Social) screen.openSocial()
+                })
+                TooltipBox(RealmsBangkokIntegration.COSMETICS_UNAVAILABLE, placement = TooltipPlacement.AboveCenter, delayMillis = 0) {
+                    Text(
+                        "Wardrobe",
+                        color = PolyTheme.current.mutedText,
+                        style = PolyTheme.current.typography.body,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
             }
-        })
+        }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
             CustomizeButton(screen)
             IconButton(icon = "settings", contentDescription = "Settings", onClick = screen::openSettings)

@@ -8,6 +8,7 @@ import org.polyfrost.polyplus.client.MainMenuChoice
 import org.polyfrost.polyplus.client.PolyPlusConfig
 import org.polyfrost.polyplus.client.PolyPlusMainMenuConfig
 import org.polyfrost.polyplus.client.PolyPlusPauseConfig
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
 import org.polyfrost.polyplus.client.gui.lobbyshell.LobbyPage
@@ -24,6 +25,7 @@ object MainMenuReplacement {
     private var vanillaServerList = false
 
     internal fun choice(): MainMenuChoice {
+        if (RealmsBangkokIntegration.dedicatedClientInstalled) return MainMenuChoice.VANILLA
         val chosen = PolyPlusMainMenuConfig.mainMenu
         return if (chosen == MainMenuChoice.LOBBY && lobbyFailed) MainMenuChoice.VANILLA else chosen
     }

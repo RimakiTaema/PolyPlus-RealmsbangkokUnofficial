@@ -49,6 +49,7 @@ import org.polyfrost.polyplus.client.gui.lobbyshell.relativeDayText
 import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.design.ui.components.ScrollContainer
 import org.polyfrost.design.ui.components.Text
+import org.polyfrost.polyplus.client.RealmsBangkokIntegration
 
 private val StatusHeight = 220.dp
 private val ThumbWidth = 72.dp
@@ -87,7 +88,11 @@ private fun NewsHeader(onBack: () -> Unit) {
         Modifier.height(54.dp).panel(16.dp).padding(horizontal = 12.dp),
         titleStyle = pageTitleStyle(),
         leading = { BackButton(onBack) },
-        actions = { TextButton(text = "Open blog", icon = LINK_ICON, onClick = { NewsFeed.openBlog() }, style = ControlStyle.Secondary, size = ControlSize.Large) },
+        actions = {
+            if (!RealmsBangkokIntegration.dedicatedClientInstalled || RealmsBangkokIntegration.newsAvailable) {
+                TextButton(text = "Open blog", icon = LINK_ICON, onClick = { NewsFeed.openBlog() }, style = ControlStyle.Secondary, size = ControlSize.Large)
+            }
+        },
         spacing = 8.dp,
     )
 }
@@ -95,6 +100,8 @@ private fun NewsHeader(onBack: () -> Unit) {
 @Composable
 private fun NewsStatus(modifier: Modifier) {
     when {
+        RealmsBangkokIntegration.dedicatedClientInstalled && !RealmsBangkokIntegration.newsAvailable ->
+            EmptyState("News unavailable", modifier, RealmsBangkokIntegration.NEWS_UNAVAILABLE)
         !NewsFeed.enabled -> EmptyState("News is off", modifier, "Turn on online features to see posts from the Polyfrost blog.")
         NewsFeed.loading || !NewsFeed.loaded -> EmptyState("Loading news", modifier)
         NewsFeed.failed -> EmptyState("Couldn't load news", modifier, "Check your connection and try again.") {
