@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -201,7 +202,7 @@ internal fun PlayUnit(lobby: LobbyShell, modifier: Modifier) {
 
 @Composable
 private fun rememberPublicOpenClock(): ZonedDateTime {
-    val now = remember { androidx.compose.runtime.mutableStateOf(ZonedDateTime.now(RealmsBangkokIntegration.PUBLIC_OPEN_AT.zone)) }
+    val now = remember { mutableStateOf(ZonedDateTime.now(RealmsBangkokIntegration.PUBLIC_OPEN_AT.zone)) }
     LaunchedEffect(Unit) {
         while (now.value.isBefore(RealmsBangkokIntegration.PUBLIC_OPEN_AT)) {
             delay(1_000)
