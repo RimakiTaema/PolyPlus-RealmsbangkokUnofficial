@@ -399,6 +399,7 @@ internal class LobbyShell(private val screen: Screen, firstPage: LobbyPage, val 
     }
 
     fun joinRealmsBangkok() {
+        if (!RealmsBangkokIntegration.isPublicOpen()) return
         check(directConnect(RealmsBangkokIntegration.SERVER_ADDRESS, RealmsBangkokIntegration.SERVER_NAME)) {
             "Invalid configured RealmsBangkok server address."
         }

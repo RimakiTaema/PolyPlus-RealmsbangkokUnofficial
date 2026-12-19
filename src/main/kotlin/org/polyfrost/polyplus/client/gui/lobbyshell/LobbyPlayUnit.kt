@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.multiplayer.ServerData
@@ -100,6 +101,8 @@ import org.polyfrost.polyplus.client.social.PlayerNamesRepository
 import org.polyfrost.polyplus.client.social.FriendsRepository
 import org.polyfrost.polyplus.client.social.GroupsRepository
 import org.polyfrost.polyplus.privacy.PrivacyConsent
+import java.time.Duration
+import java.time.ZonedDateTime
 import java.util.Collections
 import kotlin.math.PI
 import kotlin.math.sin
@@ -137,6 +140,8 @@ internal fun hostWorldAllowed(): Boolean =
 @Composable
 internal fun PlayUnit(lobby: LobbyShell, modifier: Modifier) {
     val shape = PolyTheme.shape(14.dp)
+    val now = rememberPublicOpenClock()
+    val open = !now.isBefore(RealmsBangkokIntegration.PUBLIC_OPEN_AT)
     Box(modifier.height(LobbyLayout.UnitHeight).panel()) {
         Column(
             Modifier.fillMaxSize().padding(PanelGutter),
@@ -170,17 +175,53 @@ internal fun PlayUnit(lobby: LobbyShell, modifier: Modifier) {
                         softWrap = false,
                     )
                     HeroDetail(RealmsBangkokIntegration.SERVER_ADDRESS)
+                    Text(
+                        if (open) "Public open" else RealmsBangkokIntegration.PUBLIC_OPEN_LABEL,
+                        color = PolyTheme.current.mutedText,
+                        style = PolyTheme.current.typography.small,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                 }
             }
+            val countdown = publicOpenCountdown(now).takeUnless { open }
             TextButton(
-                text = "Join RealmsBangkok",
-                icon = SOCIAL_ASSETS + "log-in-04.svg",
+                text = countdown?.let { "Unlocks in $it" } ?: "Join RealmsBangkok",
+                icon = SOCIAL_ASSETS + (if (open) "log-in-04.svg" else "clock.svg"),
                 onClick = lobby::joinRealmsBangkok,
                 modifier = Modifier.fillMaxWidth(),
                 style = ControlStyle.Primary,
                 size = ControlSize.Large,
+                enabled = open,
             )
         }
+    }
+}
+
+@Composable
+private fun rememberPublicOpenClock(): ZonedDateTime {
+    val now = remember { androidx.compose.runtime.mutableStateOf(ZonedDateTime.now(RealmsBangkokIntegration.PUBLIC_OPEN_AT.zone)) }
+    LaunchedEffect(Unit) {
+        while (now.value.isBefore(RealmsBangkokIntegration.PUBLIC_OPEN_AT)) {
+            delay(1_000)
+            now.value = ZonedDateTime.now(RealmsBangkokIntegration.PUBLIC_OPEN_AT.zone)
+        }
+    }
+    return now.value
+}
+
+private fun publicOpenCountdown(now: ZonedDateTime): String {
+    val remaining = Duration.between(now, RealmsBangkokIntegration.PUBLIC_OPEN_AT).coerceAtLeast(Duration.ZERO)
+    val totalSeconds = remaining.seconds
+    val days = totalSeconds / 86_400
+    val hours = (totalSeconds % 86_400) / 3_600
+    val minutes = (totalSeconds % 3_600) / 60
+    val seconds = totalSeconds % 60
+    return if (days > 0) {
+        "%dd %02d:%02d:%02d".format(days, hours, minutes, seconds)
+    } else {
+        "%02d:%02d:%02d".format(hours, minutes, seconds)
     }
 }
 
