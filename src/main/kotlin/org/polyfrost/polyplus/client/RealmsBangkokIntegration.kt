@@ -9,8 +9,8 @@ internal object RealmsBangkokIntegration {
 
     const val SERVER_NAME = "RealmsBangkok"
     const val SERVER_ADDRESS = "play.realmsbangkok.com"
-    val PUBLIC_OPEN_AT: ZonedDateTime = ZonedDateTime.of(2026, 12, 20, 0, 0, 0, 0, ZoneId.of("Asia/Bangkok"))
-    const val PUBLIC_OPEN_LABEL = "Public open soon • Unlocks 20 Dec 2026, 00:00 GMT+7"
+    val PUBLIC_OPEN_AT: ZonedDateTime = ZonedDateTime.of(2026, 12, 20, 0, 10, 0, 0, ZoneId.of("Asia/Bangkok"))
+    const val PUBLIC_OPEN_LABEL = "Public open soon • Unlocks 20 Dec 2026, 00:10 GMT+7"
 
     val dedicatedClientInstalled: Boolean by lazy {
         FabricLoader.getInstance().isModLoaded(ONECLIENT_MOD_ID)
